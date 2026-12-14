@@ -1,0 +1,19 @@
+{
+  "name": "Anaesthetic Companion \u2014 Clinical Theatre & CATS Reference",
+  "short_name": "AnaesCompanion",
+  "description": "Offline-ready anaesthetic clinical reference, dosing calculators, and QRH cards.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a355c",
+  "theme_color": "#0a355c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
