@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Anaesthetic Companion — Clinical Theatre &amp; CATS Reference</title>
+<title>Anaesthetic Companion v1.4 — Clinical Theatre &amp; CATS Reference</title>
 <meta name="theme-color" content="#0a355c" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -979,7 +979,7 @@
       </div>
       <div class="slim-pt-summary" id="globalMetrics"></div>
       <div class="topbar-row-3">
-        <button id="btnToggleAsk" class="btn-edit-pt" type="button" style="background:rgba(255,255,255,0.24);">Ask Companion (Offline)</button>
+        <button id="btnToggleAsk" class="btn-edit-pt" type="button" style="background:rgba(255,255,255,0.24);">Ask Companion</button>
         <button id="btnEditPatient" class="btn-edit-pt" type="button">Edit Patient</button>
       </div>
     </div>
@@ -996,11 +996,11 @@
   </div>
   <nav class="nav-drawer-list" role="tablist">
     <button class="nav-tab active" data-tab="recipes" data-label="1. Anaesthetic Recipes" type="button"><span class="nav-tab-num">1</span><span>Anaesthetic Recipes</span></button>
-    <button class="nav-tab" data-tab="conditions" data-label="2. Medical Conditions" type="button"><span class="nav-tab-num">2</span><span>Medical Conditions</span></button>
-    <button class="nav-tab" data-tab="obs" data-label="3. Obs Crib Sheet" type="button"><span class="nav-tab-num">3</span><span>Obs Crib Sheet</span></button>
-    <button class="nav-tab" data-tab="risk" data-label="4. Risk Scores" type="button"><span class="nav-tab-num">4</span><span>Risk Scores</span></button>
-    <button class="nav-tab" data-tab="dosing" data-label="5. Drug Dosing" type="button"><span class="nav-tab-num">5</span><span>Drug Dosing</span></button>
-    <button class="nav-tab" data-tab="cats" data-label="6. Paediatrics" type="button"><span class="nav-tab-num">6</span><span>Paediatrics</span></button>
+    <button class="nav-tab" data-tab="cats" data-label="2. Paediatrics" type="button"><span class="nav-tab-num">2</span><span>Paediatrics</span></button>
+    <button class="nav-tab" data-tab="conditions" data-label="3. Medical Conditions" type="button"><span class="nav-tab-num">3</span><span>Medical Conditions</span></button>
+    <button class="nav-tab" data-tab="obs" data-label="4. Obs Crib Sheet" type="button"><span class="nav-tab-num">4</span><span>Obs Crib Sheet</span></button>
+    <button class="nav-tab" data-tab="risk" data-label="5. Risk Scores" type="button"><span class="nav-tab-num">5</span><span>Risk Scores</span></button>
+    <button class="nav-tab" data-tab="dosing" data-label="6. Drug Dosing" type="button"><span class="nav-tab-num">6</span><span>Drug Dosing</span></button>
     <button class="nav-tab" data-tab="guidelines" data-label="7. UK Guidelines" type="button"><span class="nav-tab-num">7</span><span>UK Guidelines</span></button>
     <button class="nav-tab" data-tab="qrh" data-label="8. Emergencies (QRH)" type="button"><span class="nav-tab-num">8</span><span>Emergencies (QRH)</span></button>
     <button class="nav-tab" data-tab="obs-qrh" data-label="9. Obstetric Emergencies (OAA QRH)" type="button"><span class="nav-tab-num">9</span><span>Obstetric Emergencies (OAA)</span></button>
@@ -1012,19 +1012,12 @@
   <!-- ================= INTEGRATED OFFLINE CLINICAL ASK PANEL (SECTIONS 1 & 4) ================= -->
   <section id="askBuddyPanel" class="card" style="display:none; border:2px solid var(--primary); background:#f8fafc; margin-bottom:14px;">
     <div class="card-title" style="margin-bottom:8px;">
-      <span>Ask Anaesthetic Companion (100% Offline · Sections 1 &amp; 2)</span>
+      <span>Ask Anaesthetic Companion</span>
       <button id="btnCloseAsk" class="btn btn-sm" type="button">Close</button>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-      <input id="askInput" type="search" style="flex:1; min-width:220px; padding:9px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem;" placeholder="Ask e.g. 'TKR with aortic stenosis', 'lap chole in myasthenia gravis', 'Brugada local anaesthetic'..." />
+      <input id="askInput" type="search" style="flex:1; min-width:220px; padding:9px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem;" placeholder="Search procedures, medical conditions, or drugs..." />
       <button id="btnRunAsk" class="btn btn-primary" type="button">Ask</button>
-    </div>
-    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-      <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">Examples:</span>
-      <button class="btn btn-sm ask-example" type="button" data-q="Total knee replacement with aortic stenosis">TKR + Aortic Stenosis</button>
-      <button class="btn btn-sm ask-example" type="button" data-q="Laparoscopic cholecystectomy in myasthenia gravis">Lap Chole + Myasthenia</button>
-      <button class="btn btn-sm ask-example" type="button" data-q="Brugada syndrome local anaesthetic">Brugada + LA</button>
-      <button class="btn btn-sm ask-example" type="button" data-q="Porphyria safe drugs">Porphyria safe drugs</button>
     </div>
     <div id="askResults"></div>
   </section>
@@ -1208,20 +1201,15 @@
   <!-- ================= TAB 3: OBS CRIB SHEET ================= -->
   <section id="tab-obs" class="tab-panel">
     <div class="toolbar" style="margin-bottom:12px;">
-      <input id="obsSearch" class="search-input" type="search" placeholder="Search Obs Crib Sheet (e.g. epidural, fast mix, PET, MOH, LAST, cerclage, DAS, 1497)..." />
+      <input id="obsSearch" class="search-input" type="search" placeholder="Search Obs Crib Sheet (e.g. epidural, fast mix, PET, MOH, LAST, cerclage, DAS)..." />
     </div>
 
     <div id="obsGrid" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card obs-card">
-        <div class="card-title"><span>1. Lister Epidural Codes, SAFE Handover &amp; Emergency Buzzer</span></div>
+        <div class="card-title"><span>1. Emergency Buzzer, SAFE Handover &amp; Follow-Up</span></div>
         <div class="grid-3">
           <div>
-            <strong>Lister Epidural Pump Codes</strong>
-            <ul style="margin:4px 0 0; padding-left:18px; font-size:0.86rem;">
-              <li><strong>1497</strong></li>
-              <li><strong>1300</strong></li>
-            </ul>
-            <div style="margin-top:8px;"><strong>Emergency Buzzer</strong></div>
+            <strong>Emergency Buzzer</strong>
             <ul style="margin:4px 0 0; padding-left:18px; font-size:0.86rem;">
               <li>AMPOULE hx</li>
               <li>Check: Cannula, FBC &amp; G&amp;S, X-match if req</li>
@@ -2250,7 +2238,7 @@
 <div id="condModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
   <div class="modal">
     <div class="card-title">
-      <span>Add Medical Condition (Section 2)</span>
+      <span>Add Medical Condition (Section 3)</span>
       <button id="btnCloseCondModal" class="btn btn-sm" type="button">Close</button>
     </div>
     <form id="condForm">
@@ -2293,7 +2281,7 @@
 <div id="oneNoteModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
   <div class="modal">
     <div class="card-title">
-      <span>Import OneNote / Custom Notes into Section 2</span>
+      <span>Import OneNote / Custom Notes into Section 3</span>
       <button id="btnCloseOneNoteModal" class="btn btn-sm" type="button">Close</button>
     </div>
     <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
@@ -2314,7 +2302,7 @@
       </div>
       <div style="display:flex; gap:8px;">
         <button id="btnCancelOneNoteModal" class="btn" type="button">Cancel</button>
-        <button id="btnParseOneNote" class="btn btn-primary" type="button">Import into Section 2</button>
+        <button id="btnParseOneNote" class="btn btn-primary" type="button">Import into Section 3</button>
       </div>
     </div>
   </div>
@@ -11843,12 +11831,12 @@
     }
 
     if (condMatches.length) {
-      htmlOut += `<div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--primary); margin:8px 0 6px;">Matched Medical Conditions (Section 4)</div>`;
+      htmlOut += `<div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--primary); margin:8px 0 6px;">Matched Medical Conditions (Section 3)</div>`;
       htmlOut += condMatches.map(({ item: c }) => `
         <div style="background:#fff; border:1px solid var(--border-soft); border-radius:8px; padding:10px 12px; margin-bottom:8px; font-size:0.84rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <strong>${escapeHtml(c.name)} <small style="color:var(--text-muted);">(${escapeHtml(c.organ)})</small></strong>
-            <button class="btn btn-sm" type="button" data-jump-cond="${escapeHtml(c.id)}">Open in Section 2</button>
+            <button class="btn btn-sm" type="button" data-jump-cond="${escapeHtml(c.id)}">Open in Section 3</button>
           </div>
           <div style="margin-top:4px;"><strong>Pre-op:</strong> ${escapeHtml((Array.isArray(c.preop) ? c.preop : [c.preop]).join(" · "))}</div>
           <div><strong>Intra-op:</strong> ${escapeHtml((Array.isArray(c.intraop) ? c.intraop : [c.intraop]).join(" · "))}</div>
@@ -12487,7 +12475,7 @@
       saveConditions();
       renderConditions();
       document.getElementById("condModalBackdrop").classList.remove("open");
-      showToast("Condition added to Section 2");
+      showToast("Condition added to Section 3");
     });
 
     document.getElementById("btnImportOneNote").addEventListener("click", () => {
@@ -12539,7 +12527,7 @@
       renderConditions();
       document.getElementById("oneNotePasteArea").value = "";
       document.getElementById("oneNoteModalBackdrop").classList.remove("open");
-      showToast(`Imported ${added.length} condition(s) into Section 2`);
+      showToast(`Imported ${added.length} condition(s) into Section 3`);
     });
     document.getElementById("btnExportCondJson").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(allConditions, null, 2)], { type: "application/json" });
