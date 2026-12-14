@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Anaesthetic Companion v1.4 — Clinical Theatre &amp; CATS Reference</title>
+<title>Anaesthetic Companion v1.5 — Clinical Theatre &amp; CATS Reference</title>
 <meta name="theme-color" content="#0a355c" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -975,7 +975,7 @@
         </button>
         <span class="brand-text">Anaesthetic Companion</span>
         <span id="liveClock" class="clock-chip"></span>
-        <span id="activeSectionPill" class="active-section-pill" role="button" tabindex="0" title="Click to switch section" style="font-size:clamp(0.56rem, 1.55vw, 0.68rem); padding:1px 6px; overflow:hidden; text-overflow:ellipsis;">1. Anaesthetic Recipes</span>
+        <span id="activeSectionPill" class="active-section-pill" role="button" tabindex="0" title="Click to switch section" style="font-size:clamp(0.56rem, 1.55vw, 0.68rem); padding:1px 6px; overflow:hidden; text-overflow:ellipsis;">1. Drug Dosing</span>
       </div>
       <div class="slim-pt-summary" id="globalMetrics"></div>
       <div class="topbar-row-3">
@@ -995,15 +995,16 @@
     </button>
   </div>
   <nav class="nav-drawer-list" role="tablist">
-    <button class="nav-tab active" data-tab="recipes" data-label="1. Anaesthetic Recipes" type="button"><span class="nav-tab-num">1</span><span>Anaesthetic Recipes</span></button>
-    <button class="nav-tab" data-tab="cats" data-label="2. Paediatrics" type="button"><span class="nav-tab-num">2</span><span>Paediatrics</span></button>
-    <button class="nav-tab" data-tab="conditions" data-label="3. Medical Conditions" type="button"><span class="nav-tab-num">3</span><span>Medical Conditions</span></button>
-    <button class="nav-tab" data-tab="obs" data-label="4. Obs Crib Sheet" type="button"><span class="nav-tab-num">4</span><span>Obs Crib Sheet</span></button>
+    <button class="nav-tab active" data-tab="dosing" data-label="1. Drug Dosing" type="button"><span class="nav-tab-num">1</span><span>Drug Dosing</span></button>
+    <button class="nav-tab" data-tab="local-anaesthetics" data-label="2. Local Anaesthetics" type="button"><span class="nav-tab-num">2</span><span>Local Anaesthetics</span></button>
+    <button class="nav-tab" data-tab="cats" data-label="3. Paediatrics" type="button"><span class="nav-tab-num">3</span><span>Paediatrics</span></button>
+    <button class="nav-tab" data-tab="recipes" data-label="4. Anaesthetic Recipes" type="button"><span class="nav-tab-num">4</span><span>Anaesthetic Recipes</span></button>
     <button class="nav-tab" data-tab="risk" data-label="5. Risk Scores" type="button"><span class="nav-tab-num">5</span><span>Risk Scores</span></button>
-    <button class="nav-tab" data-tab="dosing" data-label="6. Drug Dosing" type="button"><span class="nav-tab-num">6</span><span>Drug Dosing</span></button>
+    <button class="nav-tab" data-tab="conditions" data-label="6. Medical Conditions" type="button"><span class="nav-tab-num">6</span><span>Medical Conditions</span></button>
     <button class="nav-tab" data-tab="guidelines" data-label="7. UK Guidelines" type="button"><span class="nav-tab-num">7</span><span>UK Guidelines</span></button>
     <button class="nav-tab" data-tab="qrh" data-label="8. Emergencies (QRH)" type="button"><span class="nav-tab-num">8</span><span>Emergencies (QRH)</span></button>
-    <button class="nav-tab" data-tab="obs-qrh" data-label="9. Obstetric Emergencies (OAA QRH)" type="button"><span class="nav-tab-num">9</span><span>Obstetric Emergencies (OAA)</span></button>
+    <button class="nav-tab" data-tab="obs-qrh" data-label="9. Obstetric Emergencies (OAA)" type="button"><span class="nav-tab-num">9</span><span>Obstetric Emergencies (OAA)</span></button>
+    <button class="nav-tab" data-tab="obs" data-label="10. Obs Crib Sheet" type="button"><span class="nav-tab-num">10</span><span>Obs Crib Sheet</span></button>
   </nav>
   <div class="nav-drawer-footer">Anaesthetic Companion · Offline Clinical Aid</div>
 </aside>
@@ -1023,7 +1024,7 @@
   </section>
 
   <!-- ================= TAB 1: RECIPES ================= -->
-  <section id="tab-recipes" class="tab-panel active">
+  <section id="tab-recipes" class="tab-panel">
     <div class="toolbar">
       <input id="recipeSearch" class="search-input" type="search" placeholder="Search procedures, specialty, blocks, or drugs..." />
       <select id="specialtyFilter" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:0.86rem;">
@@ -1041,7 +1042,7 @@
   </section>
 
   <!-- ================= TAB 2: SOBA DOSING & LA MAX ================= -->
-  <section id="tab-dosing" class="tab-panel">
+  <section id="tab-dosing" class="tab-panel active">
     <div class="soba-summary" id="sobaScalars"></div>
 
     <div class="grid-2">
@@ -1100,8 +1101,13 @@
       </div>
     </div>
 
+  </section>
+
+  <!-- ================= TAB 2: LOCAL ANAESTHETICS ================= -->
+  <section id="tab-local-anaesthetics" class="tab-panel">
+    <div class="soba-summary" id="laScalars"></div>
     <!-- Combined Local Anaesthetic Calculator (Grey) -->
-    <div class="drug-card" style="margin-top: 14px;">
+    <div class="drug-card">
       <div class="drug-header iso-grey">
         <span>Combined Local Anaesthetic Max Dose Calculator</span>
         <span id="laWeightLabel">Grey · min(TBW, IBW)</span>
@@ -1165,6 +1171,7 @@
         <div id="lidoLbwBox" style="margin-top:12px; padding:10px 12px; background:var(--surface-alt); border:1px solid var(--border-soft); border-radius:8px; display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px;"></div>
       </div>
     </div>
+
   </section>
 
   <!-- ================= TAB 3: PAEDIATRICS & CATS ================= -->
@@ -8942,13 +8949,16 @@
 
   function renderSobaAndLa() {
     const pt = getPatient();
-    document.getElementById("sobaScalars").innerHTML = `
+    const scalarsHtml = `
       <div class="scalar-box"><div class="lbl">BMI</div><div class="val">${fmt(pt.bmi, 1)}</div></div>
       <div class="scalar-box"><div class="lbl">LBW</div><div class="val">${fmt(pt.lbw, 1)} kg</div></div>
       <div class="scalar-box"><div class="lbl">IBW</div><div class="val">${fmt(pt.ibw, 1)} kg</div></div>
       <div class="scalar-box"><div class="lbl">AdjBW</div><div class="val">${fmt(pt.adjbw, 1)} kg</div></div>
       <div class="scalar-box"><div class="lbl">TBW</div><div class="val">${fmt(pt.tbw, 1)} kg</div></div>
     `;
+    document.getElementById("sobaScalars").innerHTML = scalarsHtml;
+    const laScalarsEl = document.getElementById("laScalars");
+    if (laScalarsEl) laScalarsEl.innerHTML = scalarsHtml;
 
     const row = (name, sub, dose) => `
       <div class="drug-row">
@@ -8957,46 +8967,76 @@
       </div>
     `;
 
-    // Yellow
+    // Yellow (Induction Agents)
+    // Propofol 1% = 10 mg/mL; Ketamine 50 mg/mL
+    const propLow = 1.5 * pt.lbw;
+    const propHigh = 2.5 * pt.lbw;
+    const ketInd = 1 * pt.adjbw;
+    const ketAnalgLow = 0.15 * pt.adjbw;
+    const ketAnalgHigh = 0.3 * pt.adjbw;
+    const ketIm = 5 * pt.adjbw;
     document.getElementById("sobaYellow").innerHTML =
-      row("Propofol Bolus", "1.5–2.5 mg/kg · LBW", `${fmt(1.5 * pt.lbw, 0)}–${fmt(2.5 * pt.lbw, 0)} mg`) +
-      row("Propofol Infusion", "4–10 mg/kg/hr · AdjBW", `${fmt(4 * pt.adjbw / 10, 1)}–${fmt(10 * pt.adjbw / 10, 1)} mL/hr (1%)`) +
-      row("Ketamine (Induction)", "1 mg/kg · AdjBW", `${fmt(1 * pt.adjbw, 0)} mg`) +
-      row("Ketamine (Analgesia)", "0.15–0.3 mg/kg · AdjBW", `${fmt(0.15 * pt.adjbw, 1)}–${fmt(0.3 * pt.adjbw, 1)} mg`) +
-      row("Ketamine (IM)", "5 mg/kg · AdjBW", `${fmt(5 * pt.adjbw, 0)} mg`);
+      row("Propofol Bolus (1%)", "1.5–2.5 mg/kg · LBW (10 mg/mL)", `${fmt(propLow, 0)}–${fmt(propHigh, 0)} mg (${fmt(propLow / 10, 1)}–${fmt(propHigh / 10, 1)} mL)`) +
+      row("Propofol Infusion (1%)", "4–10 mg/kg/hr · AdjBW (10 mg/mL)", `${fmt(4 * pt.adjbw, 0)}–${fmt(10 * pt.adjbw, 0)} mg/hr (${fmt(4 * pt.adjbw / 10, 1)}–${fmt(10 * pt.adjbw / 10, 1)} mL/hr)`) +
+      row("Ketamine Induction (50 mg/mL)", "1 mg/kg · AdjBW", `${fmt(ketInd, 0)} mg (${fmt(ketInd / 50, 2)} mL)`) +
+      row("Ketamine Analgesia (50 mg/mL)", "0.15–0.3 mg/kg · AdjBW", `${fmt(ketAnalgLow, 1)}–${fmt(ketAnalgHigh, 1)} mg (${fmt(ketAnalgLow / 50, 2)}–${fmt(ketAnalgHigh / 50, 2)} mL)`) +
+      row("Ketamine IM (50 mg/mL)", "5 mg/kg · AdjBW", `${fmt(ketIm, 0)} mg (${fmt(ketIm / 50, 1)} mL)`);
 
-    // Red
+    // Red (Neuromuscular Blockers)
+    // Atracurium 10 mg/mL; Rocuronium 10 mg/mL; Suxamethonium 50 mg/mL
+    const atraMg = 0.6 * pt.lbw;
+    const rocRoutMg = 0.6 * pt.lbw;
+    const rocRsiMg = 1.2 * pt.lbw;
+    const suxLowMg = 1 * pt.tbw;
+    const suxHighMg = 1.5 * pt.tbw;
     document.getElementById("sobaRed").innerHTML =
-      row("Atracurium", "0.6 mg/kg · LBW", `${fmt(0.6 * pt.lbw, 1)} mg`) +
-      row("Rocuronium (Routine)", "0.6 mg/kg · LBW", `${fmt(0.6 * pt.lbw, 1)} mg`) +
-      row("Rocuronium (RSI)", "1.2 mg/kg · LBW", `${fmt(1.2 * pt.lbw, 1)} mg`) +
-      row("Suxamethonium", "1–1.5 mg/kg · TBW", `${fmt(1 * pt.tbw, 0)}–${fmt(1.5 * pt.tbw, 0)} mg`);
+      row("Atracurium (10 mg/mL)", "0.6 mg/kg · LBW", `${fmt(atraMg, 1)} mg (${fmt(atraMg / 10, 1)} mL)`) +
+      row("Rocuronium Routine (10 mg/mL)", "0.6 mg/kg · LBW", `${fmt(rocRoutMg, 1)} mg (${fmt(rocRoutMg / 10, 1)} mL)`) +
+      row("Rocuronium RSI (10 mg/mL)", "1.2 mg/kg · LBW", `${fmt(rocRsiMg, 1)} mg (${fmt(rocRsiMg / 10, 1)} mL)`) +
+      row("Suxamethonium (50 mg/mL)", "1–1.5 mg/kg · TBW", `${fmt(suxLowMg, 0)}–${fmt(suxHighMg, 0)} mg (${fmt(suxLowMg / 50, 1)}–${fmt(suxHighMg / 50, 1)} mL)`);
 
-    // Reversal
+    // Reversal (Stripy Red/White)
+    // Neostigmine 2.5 mg/mL; Sugammadex 100 mg/mL
+    const neoMg = Math.min(5, 0.05 * pt.adjbw);
+    const sugLowMg = 2 * pt.adjbw;
+    const sugHighMg = 4 * pt.adjbw;
+    const sugRsiMg = 16 * pt.adjbw;
     document.getElementById("sobaReversal").innerHTML =
-      row("Neostigmine", "0.05 mg/kg (max 5 mg) · AdjBW", `${fmt(Math.min(5, 0.05 * pt.adjbw), 2)} mg`) +
-      row("Sugammadex (Routine)", "2–4 mg/kg · AdjBW", `${fmt(2 * pt.adjbw, 0)}–${fmt(4 * pt.adjbw, 0)} mg`) +
-      row("Sugammadex (RSI Rescue)", "16 mg/kg · AdjBW", `${fmt(16 * pt.adjbw, 0)} mg`);
+      row("Neostigmine (2.5 mg/mL)", "0.05 mg/kg (max 5 mg) · AdjBW", `${fmt(neoMg, 2)} mg (${fmt(neoMg / 2.5, 2)} mL)`) +
+      row("Sugammadex Routine (100 mg/mL)", "2–4 mg/kg · AdjBW", `${fmt(sugLowMg, 0)}–${fmt(sugHighMg, 0)} mg (${fmt(sugLowMg / 100, 1)}–${fmt(sugHighMg / 100, 1)} mL)`) +
+      row("Sugammadex RSI Rescue (100 mg/mL)", "16 mg/kg · AdjBW", `${fmt(sugRsiMg, 0)} mg (${fmt(sugRsiMg / 100, 1)} mL)`);
 
     // Blue (Opioids)
+    // Alfentanil 500 mcg/mL; Fentanyl 50 mcg/mL; Morphine 1 mg/mL (diluted)
+    const alfMcg = 10 * pt.lbw;
     const fentLowMcg = 1 * pt.lbw;
     const fentHighMcg = 3 * pt.lbw;
+    const morphMg = 0.1 * pt.lbw;
     document.getElementById("sobaBlue").innerHTML =
-      row("Alfentanil", "10 mcg/kg · LBW", `${fmt(10 * pt.lbw, 0)} mcg`) +
+      row("Alfentanil (500 mcg/mL)", "10 mcg/kg · LBW", `${fmt(alfMcg, 0)} mcg (${fmt(alfMcg / 500, 2)} mL)`) +
       row("Fentanyl (50 mcg/mL)", "1–3 mcg/kg · LBW", `${fmt(fentLowMcg, 0)}–${fmt(fentHighMcg, 0)} mcg (${fmt(fentLowMcg / 50, 1)}–${fmt(fentHighMcg / 50, 1)} mL)`) +
-      row("Morphine / Oxycodone", "0.1 mg/kg · LBW", `${fmt(0.1 * pt.lbw, 1)} mg`);
+      row("Morphine (1 mg/mL diluted)", "0.1 mg/kg · LBW", `${fmt(morphMg, 1)} mg (${fmt(morphMg / 1, 1)} mL)`);
 
-    // White
-    const paraDose = pt.tbw < 50 ? `${fmt(15 * pt.tbw, 0)} mg (15 mg/kg)` : "1000 mg (1 g cap)";
+    // White (Non-Opioid Analgesics)
+    // Paracetamol 100 mg/mL; Ibuprofen 4 mg/mL; Diclofenac 25 mg/mL
+    const paraMg = pt.tbw < 50 ? 15 * pt.tbw : 1000;
+    const paraLabel = pt.tbw < 50
+      ? `${fmt(paraMg, 0)} mg (${fmt(paraMg / 100, 1)} mL)`
+      : `1000 mg (${fmt(1000 / 100, 0)} mL)`;
+    const ibuMg = 5 * pt.adjbw;
+    const dicloMg = Math.min(75, 1 * pt.adjbw);
     document.getElementById("sobaWhite").innerHTML =
-      row("Paracetamol", "<50 kg: 15 mg/kg · >=50 kg: 1 g", paraDose) +
-      row("Ibuprofen", "5 mg/kg · AdjBW", `${fmt(5 * pt.adjbw, 0)} mg`) +
-      row("Diclofenac", "1 mg/kg (max 75 mg) · AdjBW", `${fmt(Math.min(75, 1 * pt.adjbw), 0)} mg`);
+      row("Paracetamol (100 mg/mL)", "<50 kg: 15 mg/kg · >=50 kg: 1 g", paraLabel) +
+      row("Ibuprofen (4 mg/mL)", "5 mg/kg · AdjBW", `${fmt(ibuMg, 0)} mg (${fmt(ibuMg / 4, 1)} mL)`) +
+      row("Diclofenac (25 mg/mL)", "1 mg/kg (max 75 mg) · AdjBW", `${fmt(dicloMg, 0)} mg (${fmt(dicloMg / 25, 1)} mL)`);
 
-    // Orange
+    // Orange (Antiemetics)
+    // Dexamethasone 3.3 mg/mL; Ondansetron 2 mg/mL
+    const dexMg = 0.15 * pt.tbw;
+    const ondMg = 0.15 * pt.tbw;
     document.getElementById("sobaOrange").innerHTML =
-      row("Dexamethasone", "0.15 mg/kg · TBW", `${fmt(0.15 * pt.tbw, 1)} mg`) +
-      row("Ondansetron", "0.15 mg/kg · TBW", `${fmt(0.15 * pt.tbw, 1)} mg`);
+      row("Dexamethasone (3.3 mg/mL)", "0.15 mg/kg · TBW", `${fmt(dexMg, 1)} mg (${fmt(dexMg / 3.3, 2)} mL)`) +
+      row("Ondansetron (2 mg/mL)", "0.15 mg/kg · TBW", `${fmt(ondMg, 1)} mg (${fmt(ondMg / 2, 2)} mL)`);
 
     // LMWH
     const w = pt.tbw;
@@ -9035,9 +9075,10 @@
     if (paedEmergCard && paedEmergEl) {
       if (pt.ageYears < 16) {
         paedEmergCard.style.display = "block";
+        const suxEmergMg = 0.5 * pt.tbw;
         paedEmergEl.innerHTML =
           row("Target Tidal Volume", "6–8 mL/kg · IBW", `${fmt(6 * pt.ibw, 0)}–${fmt(8 * pt.ibw, 0)} mL`) +
-          row("Suxamethonium (Emergency)", "0.5 mg/kg · TBW", `${fmt(0.5 * pt.tbw, 1)} mg`) +
+          row("Suxamethonium Emergency (50 mg/mL)", "0.5 mg/kg · TBW", `${fmt(suxEmergMg, 1)} mg (${fmt(suxEmergMg / 50, 2)} mL)`) +
           row("Atropine", "20 mcg/kg · TBW", `${fmt(Math.min(600, 20 * pt.tbw), 0)} mcg`) +
           row("Glycopyrrolate", "10 mcg/kg · TBW", `${fmt(Math.min(500, 10 * pt.tbw), 0)} mcg`);
       } else {
