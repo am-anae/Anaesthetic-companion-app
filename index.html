@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Anaesthetic Companion v1.5 — Clinical Theatre &amp; CATS Reference</title>
+<title>Anaesthetic Companion v1.6 — Clinical Theatre &amp; CATS Reference</title>
 <meta name="theme-color" content="#0a355c" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2068,7 +2068,7 @@
   <footer style="margin-top:24px; padding:14px 16px; border-top:1px solid var(--border); border-radius:10px; background:var(--surface-alt, rgba(10,53,92,0.04)); font-size:0.78rem; line-height:1.5; color:var(--text-muted);">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; font-weight:700; color:var(--text);">
       <span>Anaesthetic Companion &mdash; Offline Clinical Cognitive Aid</span>
-      <span>Version 1.1 &middot; Last Reviewed: December 2026</span>
+      <span>Version 1.6 &middot; Last Reviewed: December 2026</span>
     </div>
     <p style="margin:0;">
       <strong>Clinical Reference Disclaimer:</strong> Created as a personal educational and cognitive reference aid. No patient-identifiable data or local site access codes are stored in this application. Always verify drug doses, concentrations, equipment sizing, and clinical management against local Trust guidelines, the BNF/BNFc, and AAGBI/RCoA/OAA/CATS standards before clinical administration.
@@ -8513,6 +8513,7 @@
   let openRecipeIds = new Set([recipes[0]?.id].filter(Boolean));
   let checkedChecklistKeys = new Set();
   let activeAlgoKey = "pals";
+  let demographicsSkipped = false;
 
   function loadRecipes() {
     try {
@@ -8967,16 +8968,22 @@
       </div>
     `;
 
+    const useNewBmiDosing = !demographicsSkipped && pt.ageYears >= 16 && Number.isFinite(pt.bmi) && pt.bmi < 30;
+
     // Yellow (Induction Agents)
     // Propofol 1% = 10 mg/mL; Ketamine 50 mg/mL
     const propLow = 1.5 * pt.lbw;
-    const propHigh = 2.5 * pt.lbw;
+    const propHigh = useNewBmiDosing ? 2.5 * pt.tbw : 2.5 * pt.lbw;
     const ketInd = 1 * pt.adjbw;
     const ketAnalgLow = 0.15 * pt.adjbw;
     const ketAnalgHigh = 0.3 * pt.adjbw;
     const ketIm = 5 * pt.adjbw;
     document.getElementById("sobaYellow").innerHTML =
-      row("Propofol Bolus (1%)", "1.5–2.5 mg/kg · LBW (10 mg/mL)", `${fmt(propLow, 0)}–${fmt(propHigh, 0)} mg (${fmt(propLow / 10, 1)}–${fmt(propHigh / 10, 1)} mL)`) +
+      row(
+        "Propofol Bolus (1%)",
+        useNewBmiDosing ? "1.5–2.5 mg/kg · LBW–TBW (10 mg/mL)" : "1.5–2.5 mg/kg · LBW (10 mg/mL)",
+        `${fmt(propLow, 0)}–${fmt(propHigh, 0)} mg (${fmt(propLow / 10, 1)}–${fmt(propHigh / 10, 1)} mL)`
+      ) +
       row("Propofol Infusion (1%)", "4–10 mg/kg/hr · AdjBW (10 mg/mL)", `${fmt(4 * pt.adjbw, 0)}–${fmt(10 * pt.adjbw, 0)} mg/hr (${fmt(4 * pt.adjbw / 10, 1)}–${fmt(10 * pt.adjbw / 10, 1)} mL/hr)`) +
       row("Ketamine Induction (50 mg/mL)", "1 mg/kg · AdjBW", `${fmt(ketInd, 0)} mg (${fmt(ketInd / 50, 2)} mL)`) +
       row("Ketamine Analgesia (50 mg/mL)", "0.15–0.3 mg/kg · AdjBW", `${fmt(ketAnalgLow, 1)}–${fmt(ketAnalgHigh, 1)} mg (${fmt(ketAnalgLow / 50, 2)}–${fmt(ketAnalgHigh / 50, 2)} mL)`) +
@@ -8984,38 +8991,92 @@
 
     // Red (Neuromuscular Blockers)
     // Atracurium 10 mg/mL; Rocuronium 10 mg/mL; Suxamethonium 50 mg/mL
-    const atraMg = 0.6 * pt.lbw;
-    const rocRoutMg = 0.6 * pt.lbw;
-    const rocRsiMg = 1.2 * pt.lbw;
-    const suxLowMg = 1 * pt.tbw;
+    const atraLowMg = 0.6 * pt.lbw;
+    const atraHighMg = useNewBmiDosing ? 0.6 * pt.tbw : 0.6 * pt.lbw;
+    const rocRoutLowMg = 0.6 * pt.lbw;
+    const rocRoutHighMg = useNewBmiDosing ? 0.6 * pt.tbw : 0.6 * pt.lbw;
+    const rocRsiLowMg = 1.2 * pt.lbw;
+    const rocRsiHighMg = useNewBmiDosing ? 1.2 * pt.tbw : 1.2 * pt.lbw;
+    const suxLowMg = useNewBmiDosing ? 1 * pt.lbw : 1 * pt.tbw;
     const suxHighMg = 1.5 * pt.tbw;
     document.getElementById("sobaRed").innerHTML =
-      row("Atracurium (10 mg/mL)", "0.6 mg/kg · LBW", `${fmt(atraMg, 1)} mg (${fmt(atraMg / 10, 1)} mL)`) +
-      row("Rocuronium Routine (10 mg/mL)", "0.6 mg/kg · LBW", `${fmt(rocRoutMg, 1)} mg (${fmt(rocRoutMg / 10, 1)} mL)`) +
-      row("Rocuronium RSI (10 mg/mL)", "1.2 mg/kg · LBW", `${fmt(rocRsiMg, 1)} mg (${fmt(rocRsiMg / 10, 1)} mL)`) +
-      row("Suxamethonium (50 mg/mL)", "1–1.5 mg/kg · TBW", `${fmt(suxLowMg, 0)}–${fmt(suxHighMg, 0)} mg (${fmt(suxLowMg / 50, 1)}–${fmt(suxHighMg / 50, 1)} mL)`);
+      row(
+        "Atracurium (10 mg/mL)",
+        useNewBmiDosing ? "0.6 mg/kg · LBW–TBW" : "0.6 mg/kg · LBW",
+        useNewBmiDosing
+          ? `${fmt(atraLowMg, 1)}–${fmt(atraHighMg, 1)} mg (${fmt(atraLowMg / 10, 1)}–${fmt(atraHighMg / 10, 1)} mL)`
+          : `${fmt(atraLowMg, 1)} mg (${fmt(atraLowMg / 10, 1)} mL)`
+      ) +
+      row(
+        "Rocuronium Routine (10 mg/mL)",
+        useNewBmiDosing ? "0.6 mg/kg · LBW–TBW" : "0.6 mg/kg · LBW",
+        useNewBmiDosing
+          ? `${fmt(rocRoutLowMg, 1)}–${fmt(rocRoutHighMg, 1)} mg (${fmt(rocRoutLowMg / 10, 1)}–${fmt(rocRoutHighMg / 10, 1)} mL)`
+          : `${fmt(rocRoutLowMg, 1)} mg (${fmt(rocRoutLowMg / 10, 1)} mL)`
+      ) +
+      row(
+        "Rocuronium RSI (10 mg/mL)",
+        useNewBmiDosing ? "1.2 mg/kg · LBW–TBW" : "1.2 mg/kg · LBW",
+        useNewBmiDosing
+          ? `${fmt(rocRsiLowMg, 1)}–${fmt(rocRsiHighMg, 1)} mg (${fmt(rocRsiLowMg / 10, 1)}–${fmt(rocRsiHighMg / 10, 1)} mL)`
+          : `${fmt(rocRsiLowMg, 1)} mg (${fmt(rocRsiLowMg / 10, 1)} mL)`
+      ) +
+      row(
+        "Suxamethonium (50 mg/mL)",
+        useNewBmiDosing ? "1–1.5 mg/kg · LBW–TBW" : "1–1.5 mg/kg · TBW",
+        `${fmt(suxLowMg, 0)}–${fmt(suxHighMg, 0)} mg (${fmt(suxLowMg / 50, 1)}–${fmt(suxHighMg / 50, 1)} mL)`
+      );
 
     // Reversal (Stripy Red/White)
     // Neostigmine 2.5 mg/mL; Sugammadex 100 mg/mL
     const neoMg = Math.min(5, 0.05 * pt.adjbw);
-    const sugLowMg = 2 * pt.adjbw;
-    const sugHighMg = 4 * pt.adjbw;
-    const sugRsiMg = 16 * pt.adjbw;
+    const sugLowMg = useNewBmiDosing ? 2 * pt.lbw : 2 * pt.adjbw;
+    const sugHighMg = useNewBmiDosing ? 4 * pt.tbw : 4 * pt.adjbw;
+    const sugRsiLowMg = useNewBmiDosing ? 16 * pt.lbw : 16 * pt.adjbw;
+    const sugRsiHighMg = useNewBmiDosing ? 16 * pt.tbw : 16 * pt.adjbw;
     document.getElementById("sobaReversal").innerHTML =
       row("Neostigmine (2.5 mg/mL)", "0.05 mg/kg (max 5 mg) · AdjBW", `${fmt(neoMg, 2)} mg (${fmt(neoMg / 2.5, 2)} mL)`) +
-      row("Sugammadex Routine (100 mg/mL)", "2–4 mg/kg · AdjBW", `${fmt(sugLowMg, 0)}–${fmt(sugHighMg, 0)} mg (${fmt(sugLowMg / 100, 1)}–${fmt(sugHighMg / 100, 1)} mL)`) +
-      row("Sugammadex RSI Rescue (100 mg/mL)", "16 mg/kg · AdjBW", `${fmt(sugRsiMg, 0)} mg (${fmt(sugRsiMg / 100, 1)} mL)`);
+      row(
+        "Sugammadex Routine (100 mg/mL)",
+        useNewBmiDosing ? "2–4 mg/kg · LBW–TBW" : "2–4 mg/kg · AdjBW",
+        `${fmt(sugLowMg, 0)}–${fmt(sugHighMg, 0)} mg (${fmt(sugLowMg / 100, 1)}–${fmt(sugHighMg / 100, 1)} mL)`
+      ) +
+      row(
+        "Sugammadex RSI Rescue (100 mg/mL)",
+        useNewBmiDosing ? "16 mg/kg · LBW–TBW" : "16 mg/kg · AdjBW",
+        useNewBmiDosing
+          ? `${fmt(sugRsiLowMg, 0)}–${fmt(sugRsiHighMg, 0)} mg (${fmt(sugRsiLowMg / 100, 1)}–${fmt(sugRsiHighMg / 100, 1)} mL)`
+          : `${fmt(sugRsiLowMg, 0)} mg (${fmt(sugRsiLowMg / 100, 1)} mL)`
+      );
 
     // Blue (Opioids)
     // Alfentanil 500 mcg/mL; Fentanyl 50 mcg/mL; Morphine 1 mg/mL (diluted)
-    const alfMcg = 10 * pt.lbw;
+    const alfLowMcg = 10 * pt.lbw;
+    const alfHighMcg = useNewBmiDosing ? 10 * pt.tbw : 10 * pt.lbw;
     const fentLowMcg = 1 * pt.lbw;
-    const fentHighMcg = 3 * pt.lbw;
-    const morphMg = 0.1 * pt.lbw;
+    const fentHighMcg = useNewBmiDosing ? 3 * pt.tbw : 3 * pt.lbw;
+    const morphLowMg = 0.1 * pt.lbw;
+    const morphHighMg = useNewBmiDosing ? 0.1 * pt.tbw : 0.1 * pt.lbw;
     document.getElementById("sobaBlue").innerHTML =
-      row("Alfentanil (500 mcg/mL)", "10 mcg/kg · LBW", `${fmt(alfMcg, 0)} mcg (${fmt(alfMcg / 500, 2)} mL)`) +
-      row("Fentanyl (50 mcg/mL)", "1–3 mcg/kg · LBW", `${fmt(fentLowMcg, 0)}–${fmt(fentHighMcg, 0)} mcg (${fmt(fentLowMcg / 50, 1)}–${fmt(fentHighMcg / 50, 1)} mL)`) +
-      row("Morphine (1 mg/mL diluted)", "0.1 mg/kg · LBW", `${fmt(morphMg, 1)} mg (${fmt(morphMg / 1, 1)} mL)`);
+      row(
+        "Alfentanil (500 mcg/mL)",
+        useNewBmiDosing ? "10 mcg/kg · LBW–TBW" : "10 mcg/kg · LBW",
+        useNewBmiDosing
+          ? `${fmt(alfLowMcg, 0)}–${fmt(alfHighMcg, 0)} mcg (${fmt(alfLowMcg / 500, 2)}–${fmt(alfHighMcg / 500, 2)} mL)`
+          : `${fmt(alfLowMcg, 0)} mcg (${fmt(alfLowMcg / 500, 2)} mL)`
+      ) +
+      row(
+        "Fentanyl (50 mcg/mL)",
+        useNewBmiDosing ? "1–3 mcg/kg · LBW–TBW" : "1–3 mcg/kg · LBW",
+        `${fmt(fentLowMcg, 0)}–${fmt(fentHighMcg, 0)} mcg (${fmt(fentLowMcg / 50, 1)}–${fmt(fentHighMcg / 50, 1)} mL)`
+      ) +
+      row(
+        "Morphine (1 mg/mL diluted)",
+        useNewBmiDosing ? "0.1 mg/kg · LBW–TBW" : "0.1 mg/kg · LBW",
+        useNewBmiDosing
+          ? `${fmt(morphLowMg, 1)}–${fmt(morphHighMg, 1)} mg (${fmt(morphLowMg / 1, 1)}–${fmt(morphHighMg / 1, 1)} mL)`
+          : `${fmt(morphLowMg, 1)} mg (${fmt(morphLowMg / 1, 1)} mL)`
+      );
 
     // White (Non-Opioid Analgesics)
     // Paracetamol 100 mg/mL; Ibuprofen 4 mg/mL; Diclofenac 25 mg/mL
@@ -12117,6 +12178,7 @@
         else document.getElementById("ptSex").focus();
         return;
       }
+      demographicsSkipped = false;
       enterApp();
     });
 
@@ -12124,6 +12186,7 @@
       if (!document.getElementById("ptAge").value) document.getElementById("ptAge").value = "30";
       if (!document.getElementById("ptSex").value) document.getElementById("ptSex").value = "M";
       if (!document.getElementById("ptWeight").value) document.getElementById("ptWeight").value = "70";
+      demographicsSkipped = true;
       enterApp();
     });
 
